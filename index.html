@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SamJal — Smart Canal Water Management</title>
+  <link rel="icon" type="image/png" href="assets/images/samjal-logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="landing">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/samjal-logo.png" alt="SamJal Logo" class="brand-logo">
+        <span>
+          <span data-i18n="brand_name">SamJal</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Landing navigation">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a>
+        <a href="#problem" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="#how-it-works" class="nav-link" data-i18n="nav_how">How It Works</a>
+        <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
+        <a href="signup.html" class="nav-link" data-i18n="nav_signup">Sign Up</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="fcw-lang-select" class="lang-select" aria-label="Select Language"></select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <video class="hero-bg-video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="assets/videos/canal-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span data-i18n="hero_title_1">Smart Water Allocation</span><br>
+            <span class="hero-title-green" data-i18n="hero_title_2">for a Greener Tomorrow</span>
+          </h1>
+          <p class="hero-hindi" data-i18n="hero_hindi">&#x0939;&#x0930; &#x0916;&#x0947;&#x0924; &#x0924;&#x0915;, &#x0938;&#x0939;&#x0940; &#x092E;&#x093E;&#x0924;&#x094D;&#x0930;&#x093E; &#x092E;&#x0947;&#x0902; &#x092A;&#x093E;&#x0928;&#x0940;&#x0964;</p>
+          <p class="hero-lead" data-i18n="hero_sub">
+            We help canal officers share water fairly, let farmers know when their turn is coming, and spot dry fields before crops suffer.
+          </p>
+          <div class="hero-actions">
+            <a href="login.html" class="hero-cta" data-i18n="nav_login">Login</a>
+            <a href="signup.html" class="hero-secondary" data-i18n="btn_signup">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="landing-section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="sec_problem_kicker">Why It Matters</span>
+        <h2 class="section-heading" data-i18n="sec_problem">What Farmers &amp; Officers Face</h2>
+        <p class="section-sub" data-i18n="sec_problem_sub">Along the same canal, farms near the gate often get plenty while fields further down wait too long.</p>
+        <div class="problem-grid">
+          <article class="problem-item">
+            <span class="problem-icon"><img src="assets/icons/water.svg" alt="Canal distribution icon"></span>
+            <h3 data-i18n="prob_1_title">Farms at the End Run Dry</h3>
+            <p data-i18n="prob_1_desc">Fields close to the canal intake get more water, leaving tail-end crops short.</p>
+          </article>
+          <article class="problem-item">
+            <span class="problem-icon"><img src="assets/icons/farmer.svg" alt="Farmer visibility icon"></span>
+            <h3 data-i18n="prob_2_title">No Clear Turn Schedule</h3>
+            <p data-i18n="prob_2_desc">Farmers are left guessing when water will reach their field or why a turn was delayed.</p>
+          </article>
+          <article class="problem-item">
+            <span class="problem-icon"><img src="assets/icons/alert.svg" alt="Shortage alert icon"></span>
+            <h3 data-i18n="prob_3_title">Warnings Come Too Late</h3>
+            <p data-i18n="prob_3_desc">By the time an officer hears about a water shortage, the crop is already drying out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="landing-section landing-section-alt">
+      <div class="container">
+        <span class="section-kicker" data-i18n="sec_steps_kicker">Simple Steps</span>
+        <h2 class="section-heading" data-i18n="sec_steps">How SamJal Helps Day to Day</h2>
+        <p class="section-sub" data-i18n="sec_steps_sub">Four simple steps turn field details and available canal water into a clear schedule everyone can trust.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="step_1_title">Add Your Field</h3>
+            <p data-i18n="step_1_desc">Enter your crop and land size in Bigha, Acre, Are, or Hectare.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="step_2_title">Check Fair Share</h3>
+            <p data-i18n="step_2_desc">Water is balanced based on what each crop needs.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="step_3_title">Share the Schedule</h3>
+            <p data-i18n="step_3_desc">Every farmer sees their turn and how much water they will get.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3 data-i18n="step_4_title">Catch Dry Fields Early</h3>
+            <p data-i18n="step_4_desc">Get High, Medium, or Low alerts before a field dries out.</p>
+          </div>
+        </div>
+
+        <div class="transparency-strip">
+          <img src="assets/icons/rules.svg" alt="Transparent decision logic" class="transparency-icon">
+          <div>
+            <h3 data-i18n="trans_title">Why Every Turn Is Fair</h3>
+            <p data-i18n="trans_desc">SamJal looks at what your crop needs right now, protects tail-end farms from running dry, adjusts if someone took extra water last time, and includes the reason you wrote.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="canal-coverage" class="landing-section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="sec_coverage_kicker">Made for Real Farms</span>
+        <h2 class="section-heading" data-i18n="sec_coverage">Works the Way Local Farms Do</h2>
+        <div class="coverage-grid">
+          <article class="coverage-card">
+            <h3 data-i18n="cov_crops_title">Local Land Units &amp; Common Crops</h3>
+            <p data-i18n="cov_crops_desc">Enter land in Bigha, Acre, Are, or Hectare for Paddy, Wheat, Sugarcane, Cotton, Maize, or Groundnut&mdash;SamJal works out the water volume for you.</p>
+          </article>
+          <article class="coverage-card coverage-card-green">
+            <h3 data-i18n="cov_farmer_title">Farmers Can Speak Up Directly</h3>
+            <p data-i18n="cov_farmer_desc">Need water urgently? Send a request with your reason from the Farmer Portal so the canal officer sees it right next to your turn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="footer-brand-link">
+            <img src="assets/images/samjal-logo.png" alt="SamJal Logo" class="brand-logo">
+            <div>
+              <strong data-i18n="brand_name">SamJal</strong>
+              <span class="brand-sub" data-i18n="brand_sub">Fair Canal Water Sharing</span>
+            </div>
+          </a>
+          <p class="footer-desc" data-i18n="footer_about">
+            Helping canal officers and farmers share water fairly, check irrigation turns, and protect crops across Head, Middle, and Tail fields.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_nav_title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+            <li><a href="farmers.html" data-i18n="nav_farmers">Farmers</a></li>
+            <li><a href="demand.html" data-i18n="nav_demand">Demand Plan</a></li>
+            <li><a href="alerts.html" data-i18n="nav_alerts">Alerts</a></li>
+            <li><a href="history.html" data-i18n="nav_history">History</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_portals_title">Portals &amp; Access</h3>
+          <ul class="footer-links">
+            <li><a href="login.html?role=officer" data-i18n="btn_officer_login">Officer Login &rarr;</a></li>
+            <li><a href="login.html?role=farmer" data-i18n="btn_farmer_portal">Farmer Portal &rarr;</a></li>
+            <li><a href="signup.html?role=officer" data-i18n="footer_signup_officer">Officer Sign Up</a></li>
+            <li><a href="signup.html?role=farmer" data-i18n="footer_signup_farmer">Farmer Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_network_title">Canal Coverage</h3>
+          <ul class="footer-meta-list">
+            <li data-i18n="dash_img_title">Distributary Canal D-4</li>
+            <li data-i18n="hero_hl_1">Head &bull; Middle &bull; Tail Balance</li>
+            <li data-i18n="footer_units">Units: Bigha, Acre, Are, Hectare</li>
+            <li data-i18n="hero_hl_3">5 Regional Languages</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <strong data-i18n="footer_copy">&copy; 2026 SamJal &middot; Fair Canal Water Sharing</strong>
+        <span class="footer-hindi" data-i18n="hero_hindi">&#x0939;&#x0930; &#x0916;&#x0947;&#x0924; &#x0924;&#x0915;, &#x0938;&#x0939;&#x0940; &#x092E;&#x093E;&#x0924;&#x094D;&#x0930;&#x093E; &#x092E;&#x0947;&#x0902; &#x092A;&#x093E;&#x0928;&#x0940;&#x0964;</span>
+        <span data-i18n="footer_tagline">Fair Water &middot; Stronger Harvests</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/i18n.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
