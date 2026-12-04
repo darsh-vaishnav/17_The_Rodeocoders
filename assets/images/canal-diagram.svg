@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" fill="none">
+  <rect width="720" height="260" rx="14" fill="#F8FBFA" stroke="#DCE4E2" stroke-width="2"/>
+  <!-- Canal Flow Line -->
+  <rect x="40" y="96" width="640" height="44" rx="8" fill="#D5ECEF" stroke="#0F4C5C" stroke-width="2"/>
+  <path d="M56 118H190M230 118H390M430 118H650" stroke="#0F4C5C" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <polygon points="658,118 644,110 644,126" fill="#0F4C5C"/>
+
+  <!-- Head Section -->
+  <rect x="44" y="28" width="180" height="54" rx="8" fill="#E6F4F5" stroke="#0F4C5C" stroke-width="1.5"/>
+  <text x="134" y="50" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0F4C5C">HEAD REACH (0–2 km)</text>
+  <text x="134" y="69" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#3B5B63">Paper schedule: Over-drawn</text>
+
+  <!-- Middle Section -->
+  <rect x="270" y="28" width="180" height="54" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="360" y="50" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#92400E">MIDDLE REACH (2–5 km)</text>
+  <text x="360" y="69" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#78350F">Inconsistent supply</text>
+
+  <!-- Tail Section -->
+  <rect x="496" y="28" width="180" height="54" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="586" y="50" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#991B1B">TAIL REACH (5–8 km)</text>
+  <text x="586" y="69" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#7F1D1D">Frequent dry-field risk</text>
+
+  <!-- Fair Canal Water Solution Bar -->
+  <rect x="44" y="164" width="632" height="68" rx="10" fill="#0F4C5C"/>
+  <text x="360" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Fair Canal Water: Transparent Turn &amp; Supply Balancing</text>
+  <text x="360" y="214" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#D5ECEF">Demand-Based Allocation  •  Rule-Based Priority DSS  •  Early-Warning Dryness Alerts</text>
+</svg>

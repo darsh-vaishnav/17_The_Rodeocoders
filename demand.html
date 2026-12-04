@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demand Allocation — SamJal</title>
+  <link rel="icon" type="image/png" href="assets/images/samjal-logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="demand">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/samjal-logo.png" alt="SamJal Logo" class="brand-logo">
+        <span data-i18n="brand_name">SamJal</span>
+      </a>
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-nav="landing" data-i18n="nav_home">Home</a>
+        <a href="dashboard.html" class="nav-link" data-nav="dashboard" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="farmers.html" class="nav-link" data-nav="farmers" data-i18n="nav_farmers">Farmers</a>
+        <a href="demand.html" class="nav-link" data-nav="demand" data-i18n="nav_demand">Demand Plan</a>
+        <a href="alerts.html" class="nav-link" data-nav="alerts" data-i18n="nav_alerts">Alerts</a>
+        <a href="history.html" class="nav-link" data-nav="history" data-i18n="nav_history">History</a>
+      </nav>
+      <div class="header-actions">
+        <select id="fcw-lang-select" class="lang-select" aria-label="Select Language"></select>
+        <div id="fcw-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 id="demand-page-title" class="page-title" data-i18n="demand_title">Demand-Based Allocation</h1>
+          <p id="demand-page-sub" class="page-subtitle" data-i18n="demand_sub">Proportional distribution based on estimated crop demand.</p>
+        </div>
+        <button type="button" id="btn-approve-demand" class="btn btn-secondary" data-i18n="btn_approve">Approve &amp; Save</button>
+      </div>
+
+      <section id="farmer-demand-view" class="card section-block hidden" style="max-width:640px;">
+        <p id="fd-field-info" class="small-text muted" style="margin-bottom:12px;"></p>
+        <form id="farmer-demand-form">
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="fd-amount" data-i18n="lbl_est_demand">Water Need (m&sup3;)</label>
+              <input type="number" id="fd-amount" class="form-control" min="50" step="10" required>
+            </div>
+            <div class="form-group">
+              <label for="fd-reason" data-i18n="lbl_demand_reason">Reason for Water Need</label>
+              <textarea id="fd-reason" class="form-control" rows="3" required placeholder="e.g., Crop at flowering stage, missed previous turn."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btn-submit-farmer-demand" class="btn btn-primary" data-i18n="btn_submit_demand">Submit Demand</button>
+          </div>
+        </form>
+        <div id="fd-status-banner" class="notice-banner notice-success hidden" style="margin-top:14px;margin-bottom:0;"></div>
+      </section>
+
+      <div id="demand-officer-view">
+      <section id="priority-decision-card" class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="priority_card_title">1st Priority Water Decision</h2>
+          <button type="button" id="btn-how-score" class="btn btn-outline btn-sm" data-i18n="btn_how_score">How Score Is Calculated</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="priority-farmer-select" data-i18n="lbl_priority_farmer">First Priority Farmer</label>
+            <select id="priority-farmer-select" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="priority-officer-reason" data-i18n="lbl_officer_reason">Officer Reason for 1st Priority</label>
+            <input type="text" id="priority-officer-reason" class="form-control" placeholder="Enter reason for giving water first...">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-save-priority" class="btn btn-primary" data-i18n="btn_save_priority">Save 1st Priority &amp; Reason</button>
+        </div>
+      </section>
+
+      <section class="card section-block">
+        <div class="inline-control-bar" style="justify-content: space-between;">
+          <div class="form-group" style="min-width:220px;">
+            <label for="demand-available-water" data-i18n="kpi_supply">Available Water (m&sup3;)</label>
+            <input type="number" id="demand-available-water" class="form-control" min="0" max="7000" step="50">
+          </div>
+          <button type="button" id="btn-calc-demand" class="btn btn-primary" data-i18n="btn_calculate">Calculate Allocation</button>
+        </div>
+
+        <details class="advanced-toggle">
+          <summary data-i18n="demand_cfg_title">Supply &amp; Fairness Rules</summary>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfg-tail-floor" data-i18n="lbl_tail_floor">Tail Min Floor (%)</label>
+              <input type="number" id="cfg-tail-floor" class="form-control" min="0" max="100" step="5">
+            </div>
+            <div class="form-group">
+              <label for="cfg-overdraw-pct" data-i18n="lbl_overdraw_pct">Over-Draw Offset (%)</label>
+              <input type="number" id="cfg-overdraw-pct" class="form-control" min="0" max="60" step="5">
+            </div>
+            <div class="form-group">
+              <label for="cfg-min-volume" data-i18n="lbl_min_vol">Min Turn Volume (m&sup3;)</label>
+              <input type="number" id="cfg-min-volume" class="form-control" min="0" max="500" step="10">
+            </div>
+          </div>
+          <div class="form-actions">
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfg-overdraw-offset">
+              <span data-i18n="lbl_overdraw_chk">Offset farmers who received &gt;100% last cycle</span>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card kpi-supply">
+          <div class="kpi-label" data-i18n="kpi_supply">Available Water</div>
+          <div id="sum-available-water" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="lbl_crop_need">Total Crop Need</div>
+          <div id="sum-total-demand" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label" data-i18n="lbl_water_given">Water Given</div>
+          <div id="sum-total-allocated" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card kpi-alert">
+          <div class="kpi-label" data-i18n="lbl_still_needed">Still Needed</div>
+          <div id="sum-unmet-demand" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="lbl_extra_water">Extra Water Left</div>
+          <div id="sum-remaining-water" class="kpi-value">0 m&sup3;</div>
+        </div>
+      </section>
+
+      <section class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="demand_reach_title">Head, Middle &amp; Tail Summary</h2>
+        </div>
+        <div id="demand-reach-bars"></div>
+      </section>
+
+      <section class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="demand_table_title">Farmer Allocation Table</h2>
+          <div class="inline-control-bar" style="align-items:center;">
+            <label for="table-priority-select" class="small-text" style="font-weight:700;color:var(--navy);" data-i18n="lbl_highest_priority_farmer">Highest Priority Farmer</label>
+            <select id="table-priority-select" class="form-control" style="width:auto;min-width:240px;padding:7px 12px;font-size:0.9rem;"></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_turn">Turn</th>
+                <th data-i18n="th_score">Score</th>
+                <th data-i18n="th_farmer">Farmer</th>
+                <th data-i18n="th_reach">Reach</th>
+                <th data-i18n="th_crop">Crop</th>
+                <th class="num-col" data-i18n="th_demand">Demand</th>
+                <th class="num-col" data-i18n="th_prev">Prev.</th>
+                <th class="num-col" data-i18n="th_allocated">Allocated</th>
+                <th data-i18n="th_priority">Priority</th>
+              </tr>
+            </thead>
+            <tbody id="demand-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="footer-brand-link">
+            <img src="assets/images/samjal-logo.png" alt="SamJal Logo" class="brand-logo">
+            <div>
+              <strong data-i18n="brand_name">SamJal</strong>
+              <span class="brand-sub" data-i18n="brand_sub">Fair Canal Water Sharing</span>
+            </div>
+          </a>
+          <p class="footer-desc" data-i18n="footer_about">
+            Helping canal officers and farmers share water fairly, check irrigation turns, and protect crops across Head, Middle, and Tail fields.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_nav_title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+            <li><a href="farmers.html" data-i18n="nav_farmers">Farmers</a></li>
+            <li><a href="demand.html" data-i18n="nav_demand">Demand Plan</a></li>
+            <li><a href="alerts.html" data-i18n="nav_alerts">Alerts</a></li>
+            <li><a href="history.html" data-i18n="nav_history">History</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_portals_title">Portals &amp; Access</h3>
+          <ul class="footer-links">
+            <li><a href="login.html?role=officer" data-i18n="btn_officer_login">Officer Login &rarr;</a></li>
+            <li><a href="login.html?role=farmer" data-i18n="btn_farmer_portal">Farmer Portal &rarr;</a></li>
+            <li><a href="signup.html?role=officer" data-i18n="footer_signup_officer">Officer Sign Up</a></li>
+            <li><a href="signup.html?role=farmer" data-i18n="footer_signup_farmer">Farmer Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_network_title">Canal Coverage</h3>
+          <ul class="footer-meta-list">
+            <li data-i18n="dash_img_title">Distributary Canal D-4</li>
+            <li data-i18n="hero_hl_1">Head &bull; Middle &bull; Tail Balance</li>
+            <li data-i18n="footer_units">Units: Bigha, Acre, Are, Hectare</li>
+            <li data-i18n="hero_hl_3">5 Regional Languages</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <strong data-i18n="footer_copy">&copy; 2026 SamJal &middot; Fair Canal Water Sharing</strong>
+        <span class="footer-hindi" data-i18n="hero_hindi">&#x0939;&#x0930; &#x0916;&#x0947;&#x0924; &#x0924;&#x0915;, &#x0938;&#x0939;&#x0940; &#x092E;&#x093E;&#x0924;&#x094D;&#x0930;&#x093E; &#x092E;&#x0947;&#x0902; &#x092A;&#x093E;&#x0928;&#x0940;&#x0964;</span>
+        <span data-i18n="footer_tagline">Fair Water &middot; Stronger Harvests</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/i18n.js"></script>
+  <script src="js/data/fields-data.js"></script>
+  <script src="js/data/farmers-data.js"></script>
+  <script src="js/data/canal-data.js"></script>
+  <script src="js/utils/auth.js"></script>
+  <script src="js/demand/calculate-demand.js"></script>
+  <script src="js/demand/generate-demand-allocation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
