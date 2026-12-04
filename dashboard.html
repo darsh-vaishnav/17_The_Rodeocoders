@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SamJal</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/samjal-logo.jpg" alt="SamJal Logo" class="brand-logo">
+        <span data-i18n="brand_name">SamJal</span>
+      </a>
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-nav="landing" data-i18n="nav_home">Home</a>
+        <a href="dashboard.html" class="nav-link" data-nav="dashboard" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="farmers.html" class="nav-link" data-nav="farmers" data-i18n="nav_farmers">Farmers</a>
+        <a href="demand.html" class="nav-link" data-nav="demand" data-i18n="nav_demand">Demand Plan</a>
+        <a href="alerts.html" class="nav-link" data-nav="alerts" data-i18n="nav_alerts">Alerts</a>
+        <a href="history.html" class="nav-link" data-nav="history" data-i18n="nav_history">History</a>
+      </nav>
+      <div class="header-actions">
+        <select id="fcw-lang-select" class="lang-select" aria-label="Select Language"></select>
+        <div id="fcw-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 id="dash-page-title" class="page-title" data-i18n="dash_title">Officer Dashboard</h1>
+          <p id="dash-page-sub" class="page-subtitle" data-i18n="dash_sub">Canal supply, reach balance, turns, and dryness alerts.</p>
+        </div>
+        <div id="dash-supply-controls" class="inline-control-bar">
+          <div class="form-group">
+            <label for="dash-water-input" data-i18n="kpi_supply">Available Water (m&sup3;)</label>
+            <input type="number" id="dash-water-input" class="form-control" min="0" max="7000" step="50">
+          </div>
+          <button type="button" id="dash-water-save" class="btn btn-primary" data-i18n="btn_update_supply">Update Supply</button>
+        </div>
+      </div>
+
+      <section class="dash-canal-hero">
+        <img src="assets/images/canal-farmland.jpg" alt="Distributary Canal D-4 and surrounding farmland" class="dash-canal-photo">
+        <div>
+          <span class="badge badge-head" style="margin-bottom:8px;">SamJal Live Overview</span>
+          <h2 style="margin-bottom:4px; font-size:1.22rem;" data-i18n="dash_img_title">Distributary Canal D-4</h2>
+          <p class="small-text muted" style="margin-bottom:10px;" data-i18n="dash_img_sub">Active Monitoring: Head (0-2 km) &bull; Middle (2-5 km) &bull; Tail (5-8 km)</p>
+          <div id="dash-role-banner" class="notice-banner notice-info" style="margin-bottom:0;"></div>
+        </div>
+      </section>
+
+      <div id="farmer-portal-view" class="hidden">
+        <section class="kpi-grid">
+          <div class="kpi-card kpi-supply">
+            <div class="kpi-label" data-i18n="my_turn">My Irrigation Turn</div>
+            <div id="fp-turn" class="kpi-value">#-</div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-label" data-i18n="my_water">Assigned Water</div>
+            <div id="fp-water" class="kpi-value">0 m&sup3;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="my_crop_land">My Crop &amp; Land</div>
+            <div id="fp-crop-land" class="kpi-value" style="font-size:1.12rem;">-</div>
+          </div>
+          <div class="kpi-card kpi-alert">
+            <div class="kpi-label" data-i18n="my_alert_status">My Field Risk</div>
+            <div id="fp-risk" class="kpi-value" style="font-size:1.15rem;">-</div>
+          </div>
+        </section>
+
+        <div class="section-block">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="my_alert_status">My Field Risk</h2>
+              <div class="form-actions" style="margin-top:0;">
+                <a href="farmers.html" class="btn btn-primary" data-i18n="update_my_field">Update My Crop &amp; Land</a>
+                <a href="alerts.html" class="btn btn-outline" data-i18n="nav_alerts">Alerts</a>
+              </div>
+            </div>
+            <div id="farmer-my-alert-wrap"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="officer-dashboard-view">
+      <section class="kpi-grid">
+        <div class="kpi-card kpi-supply">
+          <div class="kpi-label" data-i18n="kpi_supply">Available Water</div>
+          <div id="dash-kpi-supply" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_farmers">Farmers</div>
+          <div id="dash-kpi-farmers" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_demand">Total Demand</div>
+          <div id="dash-kpi-demand" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label" data-i18n="kpi_allocated">Allocated</div>
+          <div id="dash-kpi-allocated" class="kpi-value">0 m&sup3;</div>
+        </div>
+        <div class="kpi-card kpi-alert">
+          <div class="kpi-label" data-i18n="kpi_high_risk">High-Risk Fields</div>
+          <div id="dash-kpi-high-risk" class="kpi-value">0</div>
+        </div>
+      </section>
+
+      <section class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="dash_reach_map">Canal Reach Map (Head &rarr; Middle &rarr; Tail)</h2>
+          <a href="demand.html" class="btn btn-outline btn-sm" data-i18n="nav_demand">Demand Plan</a>
+        </div>
+        <div id="dash-canal-schematic" class="canal-schematic"></div>
+      </section>
+
+      <section class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="dash_upcoming_turns">Upcoming Turns</h2>
+          <a href="demand.html" class="btn btn-outline btn-sm" data-i18n="nav_demand">Demand Plan</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_farmer">Farmer</th>
+                <th data-i18n="th_reach">Reach</th>
+                <th data-i18n="th_crop">Crop</th>
+                <th class="num-col" data-i18n="th_demand">Demand</th>
+                <th class="num-col" data-i18n="th_water">Water</th>
+              </tr>
+            </thead>
+            <tbody id="dash-upcoming-turns-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="alerts_title">Early-Warning Alerts</h2>
+          <a href="alerts.html" class="btn btn-outline btn-sm" data-i18n="nav_alerts">Alerts</a>
+        </div>
+        <div id="dash-risk-list" class="alerts-grid"></div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong data-i18n="footer_copy">&copy; 2026 SamJal &middot; Smart Canal Water Management</strong>
+      <span data-i18n="footer_tagline">Water for Today &middot; Prosperity for Tomorrow</span>
+    </div>
+  </footer>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/i18n.js"></script>
+  <script src="js/data/fields-data.js"></script>
+  <script src="js/data/farmers-data.js"></script>
+  <script src="js/data/canal-data.js"></script>
+  <script src="js/utils/auth.js"></script>
+  <script src="js/demand/calculate-demand.js"></script>
+  <script src="js/demand/generate-demand-allocation.js"></script>
+  <script src="js/alerts/dryness-alerts.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

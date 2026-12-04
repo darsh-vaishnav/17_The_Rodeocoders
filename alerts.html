@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Early-Warning Alerts — SamJal</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="alerts">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/samjal-logo.jpg" alt="SamJal Logo" class="brand-logo">
+        <span data-i18n="brand_name">SamJal</span>
+      </a>
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-nav="landing" data-i18n="nav_home">Home</a>
+        <a href="dashboard.html" class="nav-link" data-nav="dashboard" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="farmers.html" class="nav-link" data-nav="farmers" data-i18n="nav_farmers">Farmers</a>
+        <a href="demand.html" class="nav-link" data-nav="demand" data-i18n="nav_demand">Demand Plan</a>
+        <a href="alerts.html" class="nav-link" data-nav="alerts" data-i18n="nav_alerts">Alerts</a>
+        <a href="history.html" class="nav-link" data-nav="history" data-i18n="nav_history">History</a>
+      </nav>
+      <div class="header-actions">
+        <select id="fcw-lang-select" class="lang-select" aria-label="Select Language"></select>
+        <div id="fcw-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 id="alerts-page-title" class="page-title" data-i18n="alerts_title">Early-Warning Alerts</h1>
+          <p class="page-subtitle" data-i18n="alerts_sub">Fields at risk of dryness before crop loss.</p>
+        </div>
+      </div>
+
+      <section id="alerts-officer-summary" class="kpi-grid">
+        <div class="kpi-card kpi-alert">
+          <div class="kpi-label" data-i18n="lbl_high_risk">High Risk</div>
+          <div id="alert-count-high" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="lbl_med_risk">Medium Risk</div>
+          <div id="alert-count-med" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label" data-i18n="lbl_low_risk">Low Risk</div>
+          <div id="alert-count-low" class="kpi-value">0</div>
+        </div>
+      </section>
+
+      <section class="card section-block">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="alerts_cards_title">Field Risk Cards</h2>
+          <div id="alerts-filter-pills" class="filter-pills">
+            <button type="button" class="filter-pill alert-filter-btn active" data-filter="ALL">All</button>
+            <button type="button" class="filter-pill alert-filter-btn" data-filter="HIGH RISK">High</button>
+            <button type="button" class="filter-pill alert-filter-btn" data-filter="MEDIUM RISK">Medium</button>
+            <button type="button" class="filter-pill alert-filter-btn" data-filter="LOW RISK">Low</button>
+          </div>
+        </div>
+        <div id="alerts-cards-container" class="alerts-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong data-i18n="footer_copy">&copy; 2026 SamJal &middot; Smart Canal Water Management</strong>
+      <span data-i18n="footer_tagline">Water for Today &middot; Prosperity for Tomorrow</span>
+    </div>
+  </footer>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/i18n.js"></script>
+  <script src="js/data/fields-data.js"></script>
+  <script src="js/data/farmers-data.js"></script>
+  <script src="js/data/canal-data.js"></script>
+  <script src="js/utils/auth.js"></script>
+  <script src="js/demand/calculate-demand.js"></script>
+  <script src="js/demand/generate-demand-allocation.js"></script>
+  <script src="js/alerts/dryness-alerts.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
