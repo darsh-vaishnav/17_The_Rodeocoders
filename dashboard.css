@@ -94,9 +94,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(90deg, #d7effb 0%, #bce3f7 45%, #eaf7fc 65%, #d7effb 100%);
-  background-size: 200% 100%;
-  animation: waterFlow 6s linear infinite;
+  background: linear-gradient(90deg, #d7effb 0%, #bce3f7 50%, #eaf7fc 100%);
   border: 1.5px solid var(--primary);
   border-radius: 999px;
   padding: 6px 16px;
@@ -298,6 +296,10 @@ details.alert-details summary {
 
 details.alert-details[open] summary {
   margin-bottom: 8px;
+}
+
+details.alert-details[open] > *:not(summary) {
+  animation: menuReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .action-menu-stack {
