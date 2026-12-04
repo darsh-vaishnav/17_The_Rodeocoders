@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmers &amp; Land Converter — SamJal</title>
+  <link rel="icon" type="image/png" href="assets/images/samjal-logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="farmers">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/samjal-logo.png" alt="SamJal Logo" class="brand-logo">
+        <span data-i18n="brand_name">SamJal</span>
+      </a>
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-nav="landing" data-i18n="nav_home">Home</a>
+        <a href="dashboard.html" class="nav-link" data-nav="dashboard" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="farmers.html" class="nav-link" data-nav="farmers" data-i18n="nav_farmers">Farmers</a>
+        <a href="demand.html" class="nav-link" data-nav="demand" data-i18n="nav_demand">Demand Plan</a>
+        <a href="alerts.html" class="nav-link" data-nav="alerts" data-i18n="nav_alerts">Alerts</a>
+        <a href="history.html" class="nav-link" data-nav="history" data-i18n="nav_history">History</a>
+      </nav>
+      <div class="header-actions">
+        <select id="fcw-lang-select" class="lang-select" aria-label="Select Language"></select>
+        <div id="fcw-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 id="farmers-page-title" class="page-title" data-i18n="farmers_title">Farmers &amp; Land Converter</h1>
+          <p id="farmers-page-sub" class="page-subtitle" data-i18n="farmers_sub">Enter land in Bigha, Acre, Are, or Hectare and crop type.</p>
+        </div>
+        <button type="button" id="btn-open-farmer-modal" class="btn btn-primary" data-i18n="btn_add_edit_farmer">+ Add / Edit Farmer</button>
+      </div>
+
+      <div id="farmer-self-summary" class="card section-block hidden"></div>
+
+      <div id="farmer-form-host" class="hidden">
+        <form id="farmer-form">
+          <div class="form-grid">
+            <div id="fg-farmer-id" class="form-group">
+              <label for="f-id" data-i18n="lbl_farmer_id">Farmer ID</label>
+              <input type="text" id="f-id" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="f-name" data-i18n="lbl_farmer_name">Farmer Name</label>
+              <input type="text" id="f-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="f-reach" data-i18n="lbl_reach">Canal Reach</label>
+              <select id="f-reach" class="form-control">
+                <option value="Head">Head</option>
+                <option value="Middle">Middle</option>
+                <option value="Tail">Tail</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-crop" data-i18n="lbl_crop_type">Crop Type</label>
+              <select id="f-crop" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="f-stage" data-i18n="lbl_crop_stage">Crop Stage</label>
+              <select id="f-stage" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="f-land-val" data-i18n="lbl_land_size">Land Size</label>
+              <input type="number" id="f-land-val" class="form-control" step="0.1" min="0.1" value="5" required>
+            </div>
+            <div class="form-group">
+              <label for="f-land-unit" data-i18n="lbl_land_unit">Land Unit</label>
+              <select id="f-land-unit" class="form-control">
+                <option value="bigha">Bigha</option>
+                <option value="acre">Acre</option>
+                <option value="are">Are (Area)</option>
+                <option value="hectare">Hectare</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-area" data-i18n="lbl_converted_ha">Converted (Hectares)</label>
+              <input type="number" id="f-area" class="form-control" step="0.01" min="0.05" required>
+            </div>
+            <div class="form-group">
+              <label for="f-demand" data-i18n="lbl_est_demand">Water Need (m&sup3;)</label>
+              <input type="number" id="f-demand" class="form-control" min="50" step="10" required>
+            </div>
+            <div id="fg-prev-received" class="form-group">
+              <label for="f-prev-received" data-i18n="lbl_prev_rec">Prev. Received (m&sup3;)</label>
+              <input type="number" id="f-prev-received" class="form-control" min="0" step="10" required>
+            </div>
+            <div id="fg-deficit" class="form-group">
+              <label for="f-deficit" data-i18n="lbl_deficit">Water Deficit (m&sup3;)</label>
+              <input type="number" id="f-deficit" class="form-control" min="0" step="10" required>
+            </div>
+            <div class="form-group">
+              <label for="f-wait-days" data-i18n="lbl_wait_days">Wait Days</label>
+              <input type="number" id="f-wait-days" class="form-control" min="0" max="60" required>
+            </div>
+          </div>
+
+          <div id="f-conversion-preview" class="conversion-box"></div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-farmer" class="btn btn-primary" data-i18n="btn_add_farmer">Save Farmer</button>
+            <button type="button" id="btn-cancel-edit" class="btn btn-outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <section id="farmers-registry-card" class="card section-block">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="farmers_list_title">Registered Farmers</h2>
+            <span id="farmers-count-label" class="small-text muted"></span>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill reach-filter-btn active" data-reach="ALL">All</button>
+            <button type="button" class="filter-pill reach-filter-btn" data-reach="Head">Head</button>
+            <button type="button" class="filter-pill reach-filter-btn" data-reach="Middle">Middle</button>
+            <button type="button" class="filter-pill reach-filter-btn" data-reach="Tail">Tail</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_id">ID</th>
+                <th data-i18n="th_land">Farmer &amp; Land</th>
+                <th data-i18n="th_reach">Reach</th>
+                <th data-i18n="th_crop">Crop</th>
+                <th class="num-col" data-i18n="th_demand">Demand</th>
+                <th class="num-col" data-i18n="th_prev">Prev.</th>
+                <th class="num-col" data-i18n="lbl_wait_days">Wait Days</th>
+                <th data-i18n="th_edit">Edit</th>
+              </tr>
+            </thead>
+            <tbody id="farmers-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="footer-brand-link">
+            <img src="assets/images/samjal-logo.png" alt="SamJal Logo" class="brand-logo">
+            <div>
+              <strong data-i18n="brand_name">SamJal</strong>
+              <span class="brand-sub" data-i18n="brand_sub">Fair Canal Water Sharing</span>
+            </div>
+          </a>
+          <p class="footer-desc" data-i18n="footer_about">
+            Helping canal officers and farmers share water fairly, check irrigation turns, and protect crops across Head, Middle, and Tail fields.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_nav_title">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+            <li><a href="farmers.html" data-i18n="nav_farmers">Farmers</a></li>
+            <li><a href="demand.html" data-i18n="nav_demand">Demand Plan</a></li>
+            <li><a href="alerts.html" data-i18n="nav_alerts">Alerts</a></li>
+            <li><a href="history.html" data-i18n="nav_history">History</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_portals_title">Portals &amp; Access</h3>
+          <ul class="footer-links">
+            <li><a href="login.html?role=officer" data-i18n="btn_officer_login">Officer Login &rarr;</a></li>
+            <li><a href="login.html?role=farmer" data-i18n="btn_farmer_portal">Farmer Portal &rarr;</a></li>
+            <li><a href="signup.html?role=officer" data-i18n="footer_signup_officer">Officer Sign Up</a></li>
+            <li><a href="signup.html?role=farmer" data-i18n="footer_signup_farmer">Farmer Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_network_title">Canal Coverage</h3>
+          <ul class="footer-meta-list">
+            <li data-i18n="dash_img_title">Distributary Canal D-4</li>
+            <li data-i18n="hero_hl_1">Head &bull; Middle &bull; Tail Balance</li>
+            <li data-i18n="footer_units">Units: Bigha, Acre, Are, Hectare</li>
+            <li data-i18n="hero_hl_3">5 Regional Languages</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <strong data-i18n="footer_copy">&copy; 2026 SamJal &middot; Fair Canal Water Sharing</strong>
+        <span class="footer-hindi" data-i18n="hero_hindi">&#x0939;&#x0930; &#x0916;&#x0947;&#x0924; &#x0924;&#x0915;, &#x0938;&#x0939;&#x0940; &#x092E;&#x093E;&#x0924;&#x094D;&#x0930;&#x093E; &#x092E;&#x0947;&#x0902; &#x092A;&#x093E;&#x0928;&#x0940;&#x0964;</span>
+        <span data-i18n="footer_tagline">Fair Water &middot; Stronger Harvests</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/i18n.js"></script>
+  <script src="js/data/fields-data.js"></script>
+  <script src="js/data/farmers-data.js"></script>
+  <script src="js/utils/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
